@@ -5,8 +5,8 @@
 // =========================================================================
 const FIREBASE_URL = "https://dhwani-grid-default-rtdb.asia-southeast1.firebasedatabase.app/reading.json";
 
-// Campus Coordinates (Default: VIT Pune / Bibwewadi Silence Zone)
-const CAMPUS_CENTER = [18.4636, 73.8682];
+// Campus Coordinates (Default: VIT Pune — Kondhwa Campus Silence Zone)
+const CAMPUS_CENTER = [18.4595, 73.8847];
 
 // Initialize Dark Tactical Map (CartoDB Dark Matter)
 const map = L.map("map", { zoomControl: false }).setView(CAMPUS_CENTER, 17);
@@ -58,29 +58,29 @@ document.getElementById("close-qr-modal").addEventListener("click", () => qrModa
 const FIELD_BASELINE = [
   {
     id: "field-gate",
-    lat: 18.4644,
-    lng: 73.8676,
+    lat: 18.4591,
+    lng: 73.8852,
     db: 83,
     tag: "FIELD SURVEY #1",
-    location: "Main Road Traffic Junction (Peak Honking)",
+    location: "VIT Kondhwa Main Gate — Kapil Nagar Road (Peak Honking)",
     time: "10:15 AM"
   },
   {
     id: "field-const",
-    lat: 18.4628,
-    lng: 73.8691,
+    lat: 18.4586,
+    lng: 73.8858,
     db: 76,
     tag: "FIELD SURVEY #2",
-    location: "Adjacent Construction Excavation Site",
+    location: "Kondhwa Budruk Adjacent Traffic & Construction Zone",
     time: "10:42 AM"
   },
   {
     id: "field-lib",
-    lat: 18.4637,
-    lng: 73.8680,
+    lat: 18.4597,
+    lng: 73.8845,
     db: 45,
     tag: "FIELD SURVEY #3",
-    location: "Inner Campus Courtyard (Compliant Baseline)",
+    location: "VIT Kondhwa Academic Courtyard (Compliant Baseline)",
     time: "11:05 AM"
   }
 ];
@@ -321,7 +321,7 @@ scanBtn.addEventListener("click", async () => {
                 peakDb,
                 CAMPUS_CENTER[0] + jitterLat,
                 CAMPUS_CENTER[1] + jitterLng,
-                "Campus Silence Zone (GPS Fallback)"
+              "VIT Kondhwa Silence Zone (GPS Fallback)"
               );
             },
             {
@@ -331,7 +331,7 @@ scanBtn.addEventListener("click", async () => {
             }
           );
         } else {
-          publishReading(peakDb, CAMPUS_CENTER[0] + jitterLat, CAMPUS_CENTER[1] + jitterLng, "Campus Node");
+          publishReading(peakDb, CAMPUS_CENTER[0] + jitterLat, CAMPUS_CENTER[1] + jitterLng, "VIT Kondhwa Node");
         }
       }
     }, 80);
