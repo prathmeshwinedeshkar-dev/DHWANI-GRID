@@ -3,7 +3,8 @@
 // Paste your Firebase Realtime DB URL ending with /readings.json to sync
 // all 15 phones in the classroom onto the projector in real time!
 // =========================================================================
-const FIREBASE_URL = "";
+const FIREBASE_URL = "
+https://dhwani-grid-default-rtdb.asia-southeast1.firebasedatabase.app/reading.json";
 
 // Campus Coordinates (Default: VIT Pune / Bibwewadi Silence Zone)
 const CAMPUS_CENTER = [18.4636, 73.8682];
