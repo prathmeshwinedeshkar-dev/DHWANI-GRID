@@ -341,7 +341,8 @@ const rawOwner = (document.getElementById("sensor-owner")?.value || "").trim();
             `${ownerTag}🏫 VIT Kondhwa Node`
           );
         }
-      }, 80);
+      }
+    }, 80);
   } catch (err) {
     dbVerdict.textContent = "Mic permission blocked — use Fallback Simulator below";
     scanBtn.disabled = false;
