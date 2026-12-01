@@ -306,25 +306,32 @@ scanBtn.addEventListener("click", async () => {
         const jitterLat = (Math.random() - 0.5) * 0.00035;
         const jitterLng = (Math.random() - 0.5) * 0.00035;
 
-        if ("geolocation" in navigator) {
+     if ("geolocation" in navigator) {
+          dbVerdict.textContent = "Fetching exact GPS location...";
           navigator.geolocation.getCurrentPosition(
             (pos) => {
               publishReading(
                 peakDb,
                 pos.coords.latitude + jitterLat,
                 pos.coords.longitude + jitterLng,
-                "Classroom Live Sensor"
+                `Live GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`
               );
             },
-            () => {
+            (err) => {
+              console.warn("GPS Error:", err.message);
+              dbVerdict.textContent = "GPS weak/blocked — pinned to Campus Zone";
               publishReading(
                 peakDb,
                 CAMPUS_CENTER[0] + jitterLat,
                 CAMPUS_CENTER[1] + jitterLng,
-                "Campus Silence Zone Node"
+                "Campus Silence Zone (GPS Fallback)"
               );
             },
-            { timeout: 2500 }
+            {
+              enableHighAccuracy: true,
+              timeout: 8000,
+              maximumAge: 0
+            }
           );
         } else {
           publishReading(peakDb, CAMPUS_CENTER[0] + jitterLat, CAMPUS_CENTER[1] + jitterLng, "Campus Node");
