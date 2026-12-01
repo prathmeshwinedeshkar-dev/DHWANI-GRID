@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHWANI-GRID | Live CPCB Silence Zone Telemetry</title>
+
+  <!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- Top Telemetry Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="live-dot"></div>
+      <div>
+        <h1>DHWANI-GRID <span class="tag">CPCB SILENCE ZONE MONITOR</span></h1>
+        <p class="sub">Noise Pollution Rules (2000) • Educational Zone Limit: <strong>50 dB(A) Day</strong> • 100m Radius</p>
+      </div>
+    </div>
+
+    <div class="hud-metrics">
+      <div class="metric">
+        <span class="metric-label">ACTIVE NODES</span>
+        <span id="stat-nodes" class="metric-val cyan">0</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">AVG CAMPUS Leq</span>
+        <span id="stat-avg" class="metric-val emerald">-- dB</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">VIOLATIONS (&gt;65 dB)</span>
+        <span id="stat-violations" class="metric-val crimson">0</span>
+      </div>
+      <button id="toggle-qr-modal" class="hud-btn" title="Enlarge QR for Projector">Projector QR</button>
+      <button id="reset-demo-btn" class="hud-btn danger-outline" title="Clear crowd test pins">Reset Crowd</button>
+    </div>
+  </header>
+
+  <!-- Main Split Workspace -->
+  <main class="workspace">
+    <!-- Interactive Dark Heatmap -->
+    <section class="map-stage">
+      <div id="map"></div>
+
+      <!-- Violation Alert Toast -->
+      <div id="violation-toast" class="violation-toast hidden">
+        <span class="pulse-icon">!</span>
+        <div>
+          <strong>STATUTORY NOISE BREACH DETECTED</strong>
+          <p id="toast-detail">Reading exceeded 50 dB Silence Zone threshold</p>
+        </div>
+      </div>
+
+      <!-- Legend Pill -->
+      <div class="map-legend">
+        <span><i class="dot green"></i> &lt;50 dB Compliant</span>
+        <span><i class="dot amber"></i> 50–65 dB Elevated</span>
+        <span><i class="dot red"></i> &gt;65 dB Breach</span>
+      </div>
+
+      <!-- Compact Corner QR Card -->
+      <div class="qr-corner" id="qr-corner">
+        <div id="qrcode-small"></div>
+        <span>SCAN TO JOIN SENSOR</span>
+      </div>
+    </section>
+
+    <!-- Right Acoustic Sensor Terminal -->
+    <aside class="terminal">
+      <div class="terminal-header">
+        <h2>Mobile Acoustic Node</h2>
+        <span class="protocol">WebAudio + GPS</span>
+      </div>
+
+      <!-- Digital Readout + Live Frequency Spectrum -->
+      <div class="sensor-box">
+        <div class="readout-row">
+          <div>
+            <div id="db-readout" class="db-big">--.- <span>dB</span></div>
+            <div id="db-verdict" class="verdict">Awaiting 3-second acoustic sample</div>
+          </div>
+          <div class="cpcb-badge">LIMIT<br /><strong>50 dB</strong></div>
+        </div>
+
+        <canvas id="visualizer" width="300" height="64"></canvas>
+
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <button id="scan-btn" class="cta-btn">
+        <span class="btn-ring"></span>
+        MEASURE 3s &amp; PIN LOCATION
+      </button>
+
+      <!-- Backup Simulator for Restricted Browsers -->
+      <details class="sim-drawer">
+        <summary>Fallback Simulator (If Mic/GPS Blocked)</summary>
+        <div class="sim-body">
+          <label>Simulated Intensity: <strong id="sim-db-text">78 dB</strong></label>
+          <input type="range" id="sim-slider" min="35" max="100" value="78" />
+          <select id="sim-zone">
+            <option value="0,0">Classroom Center (Inside 100m Zone)</option>
+            <option value="0.0009,0.0011">Main Road Gate (Traffic Honking)</option>
+            <option value="-0.0010,0.0008">Adjacent Construction Site</option>
+            <option value="0.0005,-0.0009">Library Reading Courtyard</option>
+          </select>
+          <button id="sim-submit" class="sim-btn">Transmit Simulated Pin</button>
+        </div>
+      </details>
+
+      <!-- Live Telemetry Feed -->
+      <div class="feed-wrap">
+        <div class="feed-title">
+          <h3>Live Telemetry Stream</h3>
+          <span id="sync-status" class="sync-pill">LOCAL + FIELD</span>
+        </div>
+        <ul id="feed-list" class="feed-list"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Fullscreen Projector QR Overlay -->
+  <div id="qr-modal" class="qr-modal hidden">
+    <div class="qr-modal-card">
+      <button id="close-qr-modal" class="close-modal">&times;</button>
+      <span class="modal-eyebrow">LIVE CLASSROOM CROWD-TEST</span>
+      <h2>Turn Your Phone Into a Sensor</h2>
+      <p>Scan with your camera, tap <strong>Measure 3s</strong>, and watch your live decibel pin appear on the campus heatmap.</p>
+      <div id="qrcode-large" class="qr-large-box"></div>
+      <div id="live-url-text" class="url-chip"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
