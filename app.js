@@ -303,20 +303,17 @@ scanBtn.addEventListener("click", async () => {
         drawIdleBars();
 
         // Spread pins slightly inside classroom radius so all phones remain visible
-        const jitterLat = (Math.random() - 0.5) * 0.00035;
-        const jitterLng = (Math.random() - 0.5) * 0.00035;
-
-     if ("geolocation" in navigator) {
-          dbVerdict.textContent = "Fetching exact GPS location...";
-          navigator.geolocation.getCurrentPosition(
-            (pos) => {
-              publishReading(
-                peakDb,
-                pos.coords.latitude + jitterLat,
-                pos.coords.longitude + jitterLng,
-                `Live GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`
-              );
-            },
+       if ("geolocation" in navigator) {
+  dbVerdict.textContent = "Fetching exact GPS location...";
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      publishReading(
+        peakDb,
+        pos.coords.latitude,
+        pos.coords.longitude,
+        `Live GPS (${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)})`
+      );
+    },
             (err) => {
               console.warn("GPS Error:", err.message);
               dbVerdict.textContent = "GPS weak/blocked — pinned to Campus Zone";
