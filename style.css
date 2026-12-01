@@ -619,3 +619,7 @@ body {
   .workspace { grid-template-columns: 1fr; }
   .qr-corner, .map-legend { display: none; }
 }
+
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
+}
