@@ -12,9 +12,9 @@ const CAMPUS_CENTER = [18.4636, 73.8682];
 const map = L.map("map", { zoomControl: false }).setView(CAMPUS_CENTER, 17);
 L.control.zoom({ position: "topright" }).addTo(map);
 
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-  attribution: "&copy; OpenStreetMap &copy; CARTO",
-  maxZoom: 20
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap contributors",
+  maxZoom: 19
 }).addTo(map);
 
 // Draw Official 100m CPCB Silence Zone Perimeter Ring
