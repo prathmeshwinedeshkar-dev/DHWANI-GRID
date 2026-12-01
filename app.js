@@ -303,25 +303,28 @@ scanBtn.addEventListener("click", async () => {
         drawIdleBars();
 
         // Spread pins slightly inside classroom radius so all phones remain visible
-       if ("geolocation" in navigator) {
-  dbVerdict.textContent = "Fetching exact GPS location...";
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      publishReading(
-        peakDb,
-        pos.coords.latitude,
-        pos.coords.longitude,
-        `Live GPS (${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)})`
-      );
-    },
+const rawOwner = (document.getElementById("sensor-owner")?.value || "").trim();
+        const ownerTag = rawOwner ? `${rawOwner} • ` : "";
+
+        if ("geolocation" in navigator) {
+          dbVerdict.textContent = "Fetching exact GPS location...";
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              publishReading(
+                peakDb,
+                pos.coords.latitude,
+                pos.coords.longitude,
+                `${ownerTag}📍 LIVE GPS (${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)})`
+              );
+            },
             (err) => {
               console.warn("GPS Error:", err.message);
-              dbVerdict.textContent = "GPS weak/blocked — pinned to Campus Zone";
+              dbVerdict.textContent = "GPS weak/blocked — pinned to VIT Kondhwa Zone";
               publishReading(
                 peakDb,
                 CAMPUS_CENTER[0] + jitterLat,
                 CAMPUS_CENTER[1] + jitterLng,
-              "VIT Kondhwa Silence Zone (GPS Fallback)"
+                `${ownerTag}🏫 VIT Kondhwa Zone (GPS Fallback)`
               );
             },
             {
@@ -331,9 +334,13 @@ scanBtn.addEventListener("click", async () => {
             }
           );
         } else {
-          publishReading(peakDb, CAMPUS_CENTER[0] + jitterLat, CAMPUS_CENTER[1] + jitterLng, "VIT Kondhwa Node");
+          publishReading(
+            peakDb,
+            CAMPUS_CENTER[0] + jitterLat,
+            CAMPUS_CENTER[1] + jitterLng,
+            `${ownerTag}🏫 VIT Kondhwa Node`
+          );
         }
-      }
     }, 80);
   } catch (err) {
     dbVerdict.textContent = "Mic permission blocked — use Fallback Simulator below";
